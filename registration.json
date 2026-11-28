@@ -9,10 +9,19 @@
   "tail": "default",
   "suggested_repository_name": "battlesnake-hillclimb",
   "suggested_render_service_name": "cobalt-coil-ifilippenkov",
-  "server_url": null,
-  "server_url_note": "Copy the ACTUAL HTTPS URL from Render after deployment; the service name is only a suggestion, not an existing deployment.",
+  "server_url": "https://cobalt-coil-ifilippenkov.onrender.com",
+  "server_url_note": "Actual Render URL verified with HTTP API requests on 2026-11-28.",
   "engine_region": "Europe (Netherlands), if available; verify latency from the arena",
-  "leaderboards": ["Duels 11x11", "Standard 11x11", "Royale 11x11", "Constrictor 11x11"],
-  "snake_registration_status": "pending_authenticated_registration",
-  "deployment_status": "not_deployed"
+  "leaderboards": [
+    "Duels 11x11",
+    "Standard 11x11",
+    "Royale 11x11",
+    "Constrictor 11x11"
+  ],
+  "snake_registration_status": "registered_api_tests_passed",
+  "deployment_status": "live_http_verified",
+  "repository_url": "https://github.com/ifilippenkov/battlesnake-hillclimb",
+  "snake_profile": "https://arena.battlesnake.com/battlesnakes/b8e9c8ed-4316-4fcb-9442-1d459e5f31ac/profile",
+  "arena_api_check": "results/arena-api-check.json",
+  "leaderboard_enrollment_status": "active_all_four_verified_in_public_profile"
 }

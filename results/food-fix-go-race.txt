@@ -1,0 +1,8 @@
+?   	github.com/ifilippenkov/battlesnake-hillclimb/cmd/arena	[no test files]
+?   	github.com/ifilippenkov/battlesnake-hillclimb/cmd/replaycheck	[no test files]
+ok  	github.com/ifilippenkov/battlesnake-hillclimb/cmd/snake	1.076s
+?   	github.com/ifilippenkov/battlesnake-hillclimb/cmd/tune	[no test files]
+ok  	github.com/ifilippenkov/battlesnake-hillclimb/internal/arena	7.163s
+?   	github.com/ifilippenkov/battlesnake-hillclimb/internal/baseline	[no test files]
+ok  	github.com/ifilippenkov/battlesnake-hillclimb/internal/bot	2.381s
+ok  	github.com/ifilippenkov/battlesnake-hillclimb/internal/game	(cached)

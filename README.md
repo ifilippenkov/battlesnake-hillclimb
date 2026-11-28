@@ -3,7 +3,7 @@
 Змейка для [ifilippenkov](https://arena.battlesnake.com/users/ifilippenkov).
 Собственный алгоритм на Go: поиск одновременных ходов противника, оценка территории,
 свободного пространства, еды, длины и здоровья. Проект подготовлен для открытого
-репозитория `ifilippenkov/battlesnake-hillclimb`; репозиторий с таким именем ещё нужно создать.
+репозитория [ifilippenkov/battlesnake-hillclimb](https://github.com/ifilippenkov/battlesnake-hillclimb).
 
 Поддерживаются Duels/Standard, Royale и Constrictor на обычном поле без переноса через края.
 Сервер ограничивает вычисления одним потоком CPU через `GOMAXPROCS(1)`, не обращается
@@ -101,6 +101,28 @@ battlesnake play -W 11 -H 11 -g standard --name CobaltCoil --url http://localhos
 `battlesnake play --help`. Официальный CLI — отдельный инструмент со своей лицензией.
 
 ## Hill climbing
+
+Версия 0.2.0 исправляет наблюдавшееся в реальном матче игнорирование еды:
+до съедания первой еды прошло 62 хода, хотя цель оставалась рядом.
+Линейное расстояние до ближайшей оставшейся еды создавало штраф сразу после
+съедания цели. Теперь используется логарифмическое расстояние и отдельная
+награда за рост, которая сохраняется при большом преимуществе по длине.
+Штрафы за смерть, столкновения и нехватку пространства сохранены.
+Для Constrictor награда за автоматический рост отключена.
+
+Собственная версия 0.1.0 сохранена в `internal/baseline` только для сравнений;
+боевой HTTP-сервер её не использует. Сравнить версии на одинаковом бюджете:
+
+```bash
+go run -buildvcs=false ./cmd/arena -games 100 -nodes 1200 -seed 710000 -opponents baseline -out results/comparison-standard.json
+go run -buildvcs=false ./cmd/replaycheck -fixture fixtures/replays/standard-food-turn-20.json -nodes 1200 -turns 12
+```
+
+В отчётах арены теперь учитываются съеденная еда обеих сторон и конечная длина,
+чтобы улучшение по победам не скрывало плохое поведение с едой. `replaycheck`
+начинает из реального сохранённого запроса, но далее использует нашу прежнюю
+стратегию для соперников: это контрфактическая проверка, а не точное воспроизведение
+исходной партии. Сырые запросы доступны в `fixtures/replays/`.
 
 ```bash
 go run -buildvcs=false ./cmd/tune -iterations 20 -games 40 -nodes 600 -seed 40000 -out results/tuning

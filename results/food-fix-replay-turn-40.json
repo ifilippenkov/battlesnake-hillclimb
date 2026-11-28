@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "alive": true,
+    "death_cause": "",
+    "first_food_after_moves": -1,
+    "food_eaten": 0,
+    "health": 48,
+    "length": 3,
+    "moves": [
+      "down",
+      "left",
+      "up",
+      "right",
+      "right",
+      "right",
+      "down",
+      "left",
+      "up",
+      "right",
+      "up",
+      "right"
+    ]
+  },
+  "candidate": {
+    "alive": true,
+    "death_cause": "",
+    "first_food_after_moves": 2,
+    "food_eaten": 1,
+    "health": 90,
+    "length": 4,
+    "moves": [
+      "right",
+      "up",
+      "left",
+      "down",
+      "down",
+      "down",
+      "left",
+      "left",
+      "left",
+      "left",
+      "down",
+      "right"
+    ]
+  },
+  "fixed_nodes": 1200,
+  "fixture": "fixtures/replays/standard-food-turn-40.json",
+  "horizon": 12,
+  "limitation": "Counterfactual from an actual position, with our frozen baseline controlling opponents. Not the original recorded opponent moves; random future food is not spawned.",
+  "original_turn": 40
+}

@@ -1,0 +1,198 @@
+{
+  "game": {
+    "id": "fe276c93-647c-4dc2-8616-bb999baad017",
+    "ruleset": {
+      "name": "standard",
+      "version": "v1.0.0",
+      "settings": {
+        "foodSpawnChance": 15,
+        "minimumFood": 1,
+        "hazardDamagePerTurn": 15,
+        "hazardMap": "",
+        "hazardMapAuthor": "",
+        "royale": {
+          "shrinkEveryNTurns": 0
+        },
+        "squad": {
+          "allowBodyCollisions": false,
+          "sharedElimination": false,
+          "sharedHealth": false,
+          "sharedLength": false
+        }
+      }
+    },
+    "timeout": 500,
+    "map": "standard",
+    "source": "arena"
+  },
+  "turn": 40,
+  "board": {
+    "height": 11,
+    "width": 11,
+    "food": [
+      {
+        "x": 10,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 10
+      },
+      {
+        "x": 0,
+        "y": 4
+      }
+    ],
+    "snakes": [
+      {
+        "id": "08f27f07-f954-4edf-aa72-0adcf8edd107",
+        "name": "Nova",
+        "health": 100,
+        "body": [
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 8,
+            "y": 9
+          },
+          {
+            "x": 8,
+            "y": 10
+          },
+          {
+            "x": 7,
+            "y": 10
+          },
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 9
+          }
+        ],
+        "head": {
+          "x": 8,
+          "y": 8
+        },
+        "length": 6,
+        "latency": "187",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#a8f280",
+          "head": "default",
+          "tail": "default"
+        }
+      },
+      {
+        "id": "8b073311-5a05-478c-a5b0-de3ddbee8ead",
+        "name": "Cobalt Coil",
+        "health": 60,
+        "body": [
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 3,
+            "y": 9
+          }
+        ],
+        "head": {
+          "x": 5,
+          "y": 9
+        },
+        "length": 3,
+        "latency": "81",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#2563eb",
+          "head": "default",
+          "tail": "default"
+        }
+      },
+      {
+        "id": "ddc90390-3368-49f8-b655-fcabac7558a2",
+        "name": "buttle_snake_chil",
+        "health": 91,
+        "body": [
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "head": {
+          "x": 6,
+          "y": 6
+        },
+        "length": 5,
+        "latency": "28",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#247ba0",
+          "head": "default",
+          "tail": "default"
+        }
+      }
+    ],
+    "hazards": []
+  },
+  "you": {
+    "id": "8b073311-5a05-478c-a5b0-de3ddbee8ead",
+    "name": "Cobalt Coil",
+    "health": 60,
+    "body": [
+      {
+        "x": 5,
+        "y": 9
+      },
+      {
+        "x": 4,
+        "y": 9
+      },
+      {
+        "x": 3,
+        "y": 9
+      }
+    ],
+    "head": {
+      "x": 5,
+      "y": 9
+    },
+    "length": 3,
+    "latency": "81",
+    "shout": "",
+    "squad": "",
+    "customizations": {
+      "color": "#2563eb",
+      "head": "default",
+      "tail": "default"
+    }
+  }
+}

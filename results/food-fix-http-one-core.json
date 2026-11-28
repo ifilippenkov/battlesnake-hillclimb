@@ -1,0 +1,20 @@
+{
+  "url": "http://localhost:8083",
+  "requests": 120,
+  "concurrency": 4,
+  "p50_ms": 26.730140499694244,
+  "p95_ms": 78.24474500012002,
+  "max_ms": 96.15992399994866,
+  "over_500ms": 0,
+  "valid_moves": 120,
+  "rulesets": [
+    "standard",
+    "royale",
+    "constrictor"
+  ],
+  "snake_counts": [
+    2,
+    4
+  ],
+  "limitation": "Repeated opening positions; run this against the public URL too. Not a full-game or strength test."
+}

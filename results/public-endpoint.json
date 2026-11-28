@@ -1,0 +1,20 @@
+{
+  "url": "https://cobalt-coil-ifilippenkov.onrender.com",
+  "requests": 24,
+  "concurrency": 2,
+  "p50_ms": 397.418532500069,
+  "p95_ms": 498.4844000000521,
+  "max_ms": 499.1879109998081,
+  "over_500ms": 0,
+  "valid_moves": 24,
+  "rulesets": [
+    "standard",
+    "royale",
+    "constrictor"
+  ],
+  "snake_counts": [
+    2,
+    4
+  ],
+  "limitation": "Repeated opening positions; run this against the public URL too. Not a full-game or strength test."
+}

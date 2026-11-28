@@ -18,7 +18,7 @@ func main() {
 	games := flag.Int("games", 100, "even number of games, paired starts")
 	seed := flag.Int64("seed", 1000, "first seed")
 	mode := flag.String("mode", "standard", "standard, royale or constrictor")
-	opponentNames := flag.String("opponents", "greedy,food,space,random", "comma-separated policies")
+	opponentNames := flag.String("opponents", "greedy,food,space,random", "comma-separated policies: baseline, search, greedy, food, space, random")
 	weights := flag.String("weights", "", "candidate weights JSON")
 	otherWeights := flag.String("opponent-weights", "", "opponent weights JSON")
 	policy := flag.String("policy", "search", "candidate policy")

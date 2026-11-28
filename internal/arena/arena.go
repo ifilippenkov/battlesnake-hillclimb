@@ -8,6 +8,7 @@ import (
 	"sort"
 	"time"
 
+	"github.com/ifilippenkov/battlesnake-hillclimb/internal/baseline"
 	"github.com/ifilippenkov/battlesnake-hillclimb/internal/bot"
 	"github.com/ifilippenkov/battlesnake-hillclimb/internal/game"
 )
@@ -19,6 +20,12 @@ type Policy struct {
 
 func (p Policy) Move(s game.State, me int, rng *rand.Rand) game.Move {
 	switch p.Kind {
+	case "baseline":
+		c := baseline.DefaultConfig()
+		c.Budget, c.MaxNodes, c.MaxDepth, c.FixedNodes = p.Config.Budget, p.Config.MaxNodes, p.Config.MaxDepth, p.Config.FixedNodes
+		w := p.Config.Weights
+		c.Weights = baseline.Weights{Territory: w.Territory, Space: w.Space, Length: w.Length, Food: w.Food, Health: w.Health, Trap: w.Trap, Mobility: w.Mobility, Center: w.Center}
+		return baseline.Choose(s, me, c).Move
 	case "search":
 		return bot.Choose(s, me, p.Config).Move
 	case "greedy":
@@ -50,22 +57,26 @@ func (p Policy) Move(s game.State, me int, rng *rand.Rand) game.Move {
 	}
 }
 func ValidPolicy(s string) bool {
-	return s == "search" || s == "greedy" || s == "food" || s == "space" || s == "random"
+	return s == "search" || s == "baseline" || s == "greedy" || s == "food" || s == "space" || s == "random"
 }
 
 type Summary struct {
-	Games     int            `json:"games"`
-	Wins      int            `json:"wins"`
-	Losses    int            `json:"losses"`
-	Draws     int            `json:"draws"`
-	Points    float64        `json:"points"`
-	WinRate   float64        `json:"win_rate"`
-	ScoreRate float64        `json:"score_rate"`
-	MeanTurns float64        `json:"mean_turns"`
-	P50MS     float64        `json:"move_p50_ms"`
-	P95MS     float64        `json:"move_p95_ms"`
-	MaxMS     float64        `json:"move_max_ms"`
-	Deaths    map[string]int `json:"candidate_deaths"`
+	Games           int            `json:"games"`
+	Wins            int            `json:"wins"`
+	Losses          int            `json:"losses"`
+	Draws           int            `json:"draws"`
+	Points          float64        `json:"points"`
+	WinRate         float64        `json:"win_rate"`
+	ScoreRate       float64        `json:"score_rate"`
+	MeanTurns       float64        `json:"mean_turns"`
+	FoodEaten       int            `json:"candidate_food_eaten"`
+	FoodPerGame     float64        `json:"candidate_food_per_game"`
+	OpponentFood    int            `json:"opponent_food_eaten"`
+	MeanFinalLength float64        `json:"candidate_mean_final_length"`
+	P50MS           float64        `json:"move_p50_ms"`
+	P95MS           float64        `json:"move_p95_ms"`
+	MaxMS           float64        `json:"move_max_ms"`
+	Deaths          map[string]int `json:"candidate_deaths"`
 }
 
 func NewState(seed int64, mode string, count int) game.State {
@@ -151,6 +162,7 @@ func Run(candidate Policy, opponents []Policy, games int, seed int64, mode strin
 	result := Summary{Deaths: map[string]int{}}
 	var latencies []float64
 	totalTurns := 0
+	totalLength := 0
 	for n := 0; n < games; n++ {
 		pair := n / 2
 		candidateIndex := n % 2
@@ -173,11 +185,24 @@ func Run(candidate Policy, opponents []Policy, games int, seed int64, mode strin
 					latencies = append(latencies, float64(time.Since(start).Microseconds())/1000)
 				}
 			}
-			s = s.Step(moves)
+			next := s.Step(moves)
+			if mode != "constrictor" {
+				for i := range s.Snakes {
+					if s.Snakes[i].Alive && len(next.Snakes[i].Body) > len(s.Snakes[i].Body) {
+						if i == candidateIndex {
+							result.FoodEaten++
+						} else {
+							result.OpponentFood++
+						}
+					}
+				}
+			}
+			s = next
 			environment(&s, foodRNG, hazardRNG, &bounds)
 		}
 		result.Games++
 		totalTurns += s.Turn
+		totalLength += len(s.Snakes[candidateIndex].Body)
 		alive := s.AliveCount()
 		if alive == 1 && s.Snakes[candidateIndex].Alive {
 			result.Wins++
@@ -196,6 +221,8 @@ func Run(candidate Policy, opponents []Policy, games int, seed int64, mode strin
 		result.WinRate = float64(result.Wins) / float64(result.Games)
 		result.ScoreRate = result.Points / float64(result.Games)
 		result.MeanTurns = float64(totalTurns) / float64(result.Games)
+		result.FoodPerGame = float64(result.FoodEaten) / float64(result.Games)
+		result.MeanFinalLength = float64(totalLength) / float64(result.Games)
 	}
 	if len(latencies) > 0 {
 		sort.Float64s(latencies)

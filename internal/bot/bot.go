@@ -4,6 +4,7 @@ package bot
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"sort"
 	"time"
@@ -15,6 +16,7 @@ type Weights struct {
 	Territory float64 `json:"territory"`
 	Space     float64 `json:"space"`
 	Length    float64 `json:"length"`
+	Growth    float64 `json:"growth"`
 	Food      float64 `json:"food"`
 	Health    float64 `json:"health"`
 	Trap      float64 `json:"trap"`
@@ -23,7 +25,7 @@ type Weights struct {
 }
 
 func DefaultWeights() Weights {
-	return Weights{Territory: 3.0, Space: 1.2, Length: 18, Food: 8, Health: 0.35, Trap: 55, Mobility: 9, Center: 0.3}
+	return Weights{Territory: 3.0, Space: 1.2, Length: 18, Growth: 28, Food: 8, Health: 0.35, Trap: 55, Mobility: 9, Center: 0.3}
 }
 func LoadWeights(path string) (Weights, error) {
 	w := DefaultWeights()
@@ -37,7 +39,7 @@ func LoadWeights(path string) (Weights, error) {
 	if e = json.Unmarshal(b, &w); e != nil {
 		return w, e
 	}
-	for _, v := range []float64{w.Territory, w.Space, w.Length, w.Food, w.Health, w.Trap, w.Mobility, w.Center} {
+	for _, v := range []float64{w.Territory, w.Space, w.Length, w.Growth, w.Food, w.Health, w.Trap, w.Mobility, w.Center} {
 		if v < 0 || v > 1000 {
 			return w, fmt.Errorf("weights must be between 0 and 1000")
 		}
@@ -295,6 +297,12 @@ func Evaluate(s game.State, me int, w Weights) float64 {
 		space = r.safe + (r.area-r.safe)/4
 	}
 	score := w.Space*float64(space) + w.Health*float64(x.Health) + w.Mobility*float64(len(s.LegalMoves(me)))
+	// Eating must improve the position even when the nearest target disappears
+	// and the length advantage is already beyond its head-to-head safety cap.
+	// Absolute growth is not an objective in Constrictor, where it is automatic.
+	if s.Mode != "constrictor" {
+		score += w.Growth * float64(len(x.Body))
+	}
 	need := len(x.Body) + 3
 	if s.Mode == "constrictor" {
 		need = len(x.Body) + 8
@@ -307,7 +315,10 @@ func Evaluate(s game.State, me int, w Weights) float64 {
 		if x.Health < 45 {
 			urgency += float64(45-x.Health) / 10
 		}
-		score -= w.Food * urgency * float64(r.food)
+		// Linear distance made eating look bad whenever the next food was far
+		// away. A logarithmic potential preserves a useful approach gradient
+		// without overpowering the concrete benefit of consuming the target.
+		score -= w.Food * urgency * math.Log1p(float64(r.food))
 		if r.food >= x.Health {
 			score -= 15000
 		}

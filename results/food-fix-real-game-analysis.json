@@ -1,0 +1,148 @@
+{
+  "source_game": "https://arena.battlesnake.com/games/fe276c93-647c-4dc2-8616-bb999baad017",
+  "snake_id": "8b073311-5a05-478c-a5b0-de3ddbee8ead",
+  "first_food_turn": 62,
+  "observation": "No food eaten until this turn although food remained nearby during the early game.",
+  "early_game_samples": [
+    {
+      "turn": 0,
+      "health": 100,
+      "length": 3,
+      "head": {
+        "X": 9,
+        "Y": 5
+      }
+    },
+    {
+      "turn": 10,
+      "health": 90,
+      "length": 3,
+      "head": {
+        "X": 6,
+        "Y": 8
+      }
+    },
+    {
+      "turn": 20,
+      "health": 80,
+      "length": 3,
+      "head": {
+        "X": 7,
+        "Y": 9
+      }
+    },
+    {
+      "turn": 30,
+      "health": 70,
+      "length": 3,
+      "head": {
+        "X": 5,
+        "Y": 9
+      }
+    },
+    {
+      "turn": 40,
+      "health": 60,
+      "length": 3,
+      "head": {
+        "X": 5,
+        "Y": 9
+      }
+    },
+    {
+      "turn": 50,
+      "health": 50,
+      "length": 3,
+      "head": {
+        "X": 5,
+        "Y": 9
+      }
+    },
+    {
+      "turn": 60,
+      "health": 40,
+      "length": 3,
+      "head": {
+        "X": 4,
+        "Y": 8
+      }
+    },
+    {
+      "turn": 62,
+      "health": 100,
+      "length": 4,
+      "head": {
+        "X": 5,
+        "Y": 9
+      }
+    },
+    {
+      "turn": 63,
+      "health": 99,
+      "length": 4,
+      "head": {
+        "X": 5,
+        "Y": 8
+      }
+    },
+    {
+      "turn": 64,
+      "health": 98,
+      "length": 4,
+      "head": {
+        "X": 5,
+        "Y": 7
+      }
+    },
+    {
+      "turn": 65,
+      "health": 97,
+      "length": 4,
+      "head": {
+        "X": 6,
+        "Y": 7
+      }
+    },
+    {
+      "turn": 66,
+      "health": 96,
+      "length": 4,
+      "head": {
+        "X": 7,
+        "Y": 7
+      }
+    },
+    {
+      "turn": 67,
+      "health": 95,
+      "length": 4,
+      "head": {
+        "X": 7,
+        "Y": 8
+      }
+    },
+    {
+      "turn": 68,
+      "health": 94,
+      "length": 4,
+      "head": {
+        "X": 6,
+        "Y": 8
+      }
+    },
+    {
+      "turn": 69,
+      "health": 93,
+      "length": 4,
+      "head": {
+        "X": 6,
+        "Y": 7
+      }
+    }
+  ],
+  "final_turn": 453,
+  "death_cause": "self-collision",
+  "final_length": 26,
+  "winner_final_length": 31,
+  "frames_checked": 454
+}

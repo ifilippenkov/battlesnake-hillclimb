@@ -25,7 +25,7 @@ func save(path string, v any) {
 	}
 }
 func mutate(w bot.Weights, r *rand.Rand) bot.Weights {
-	fields := []*float64{&w.Territory, &w.Space, &w.Length, &w.Food, &w.Health, &w.Trap, &w.Mobility, &w.Center}
+	fields := []*float64{&w.Territory, &w.Space, &w.Length, &w.Growth, &w.Food, &w.Health, &w.Trap, &w.Mobility, &w.Center}
 	for n := 0; n < 1+r.Intn(2); n++ {
 		p := fields[r.Intn(len(fields))]
 		*p = math.Max(0.02, math.Min(500, *p*math.Exp(r.NormFloat64()*0.35)))

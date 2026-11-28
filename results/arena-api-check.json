@@ -1,0 +1,45 @@
+{
+  "source": "Battlesnake built-in API test report supplied by the owner",
+  "date": "2026-11-28",
+  "snake_profile": "https://arena.battlesnake.com/battlesnakes/b8e9c8ed-4316-4fcb-9442-1d459e5f31ac/profile",
+  "server_url": "https://cobalt-coil-ifilippenkov.onrender.com",
+  "version": "0.1.0",
+  "author": "ifilippenkov",
+  "checks_passed": 17,
+  "checks_failed": 0,
+  "get_root_ms": 69,
+  "leaderboards": {
+    "Standard 11x11": {
+      "snakes": 4,
+      "move_latencies_ms": [
+        117,
+        53
+      ]
+    },
+    "Duels 11x11": {
+      "snakes": 2,
+      "move_latencies_ms": [
+        138,
+        136
+      ]
+    },
+    "Royale 11x11": {
+      "snakes": 4,
+      "move_latencies_ms": [
+        45,
+        125
+      ]
+    },
+    "Constrictor 11x11": {
+      "snakes": 4,
+      "move_latencies_ms": [
+        142,
+        30
+      ]
+    }
+  },
+  "max_move_latency_ms": 142,
+  "test_call_timeout_ms": 5000,
+  "real_game_move_timeout_ms": 500,
+  "limitation": "Short API smoke games: opponents deliberately collide with their own necks on turn 1. Does not measure competitive strength or prove ranked leaderboard enrollment."
+}

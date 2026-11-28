@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', default='../artifacts')
     parser.add_argument('--binary', help='optional prebuilt Linux AMD64 executable')
+    parser.add_argument('--version', default='0.2.0', help='version label in the binary release notes')
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
     out = Path(args.out).resolve()
@@ -41,7 +42,7 @@ def main():
             t.add(binary, arcname='cobalt-coil')
             t.add(project / 'configs/champion.json', arcname='configs/champion.json')
             t.add(project / 'LICENSE', arcname='LICENSE')
-            notes = ('Cobalt Coil 0.1.0, Linux x86_64.\nRun: ./cobalt-coil\n'
+            notes = ('Cobalt Coil ' + args.version + ', Linux x86_64.\nRun: ./cobalt-coil\n'
                      'API: http://localhost:8080\nOptional: WEIGHTS_FILE=configs/champion.json ./cobalt-coil\n'
                      'The server uses one CPU thread. Full source and deployment steps are in the source ZIP.\n'
                      'No public server or registered Battlesnake is created by extracting this release.\n').encode()

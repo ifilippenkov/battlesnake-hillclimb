@@ -1,0 +1,57 @@
+{
+  "candidate_policy": "search",
+  "candidate_weights": {
+    "territory": 3,
+    "space": 1.2,
+    "length": 18,
+    "growth": 28,
+    "food": 8,
+    "health": 0.35,
+    "trap": 55,
+    "mobility": 9,
+    "center": 0.3
+  },
+  "fixed_nodes": 600,
+  "kind": "local_training_arena",
+  "limitation": "Original local policies, not course reference snakes; random food differs from the hosted arena.",
+  "max_depth": 5,
+  "max_turns": 500,
+  "mode": "standard",
+  "opponent_weights": {
+    "territory": 3,
+    "space": 1.2,
+    "length": 18,
+    "growth": 28,
+    "food": 8,
+    "health": 0.35,
+    "trap": 55,
+    "mobility": 9,
+    "center": 0.3
+  },
+  "opponents": "baseline",
+  "paired_starts": true,
+  "result": {
+    "games": 24,
+    "wins": 16,
+    "losses": 8,
+    "draws": 0,
+    "points": 16,
+    "win_rate": 0.6666666666666666,
+    "score_rate": 0.6666666666666666,
+    "mean_turns": 258.9583333333333,
+    "candidate_food_eaten": 516,
+    "candidate_food_per_game": 21.5,
+    "opponent_food_eaten": 434,
+    "candidate_mean_final_length": 24.5,
+    "move_p50_ms": 4.754,
+    "move_p95_ms": 7.108,
+    "move_max_ms": 18.364,
+    "candidate_deaths": {
+      "body": 4,
+      "head-to-head": 1,
+      "wall": 3
+    }
+  },
+  "seed": 730000,
+  "wall_seconds": 57.41855232
+}

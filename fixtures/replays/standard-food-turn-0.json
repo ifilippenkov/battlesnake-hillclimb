@@ -1,0 +1,218 @@
+{
+  "game": {
+    "id": "fe276c93-647c-4dc2-8616-bb999baad017",
+    "ruleset": {
+      "name": "standard",
+      "version": "v1.0.0",
+      "settings": {
+        "foodSpawnChance": 15,
+        "minimumFood": 1,
+        "hazardDamagePerTurn": 15,
+        "hazardMap": "",
+        "hazardMapAuthor": "",
+        "royale": {
+          "shrinkEveryNTurns": 0
+        },
+        "squad": {
+          "allowBodyCollisions": false,
+          "sharedElimination": false,
+          "sharedHealth": false,
+          "sharedLength": false
+        }
+      }
+    },
+    "timeout": 500,
+    "map": "standard",
+    "source": "arena"
+  },
+  "turn": 0,
+  "board": {
+    "height": 11,
+    "width": 11,
+    "food": [
+      {
+        "x": 4,
+        "y": 0
+      },
+      {
+        "x": 10,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 10
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "snakes": [
+      {
+        "id": "08f27f07-f954-4edf-aa72-0adcf8edd107",
+        "name": "Nova",
+        "health": 100,
+        "body": [
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          }
+        ],
+        "head": {
+          "x": 5,
+          "y": 1
+        },
+        "length": 3,
+        "latency": "0",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#a8f280",
+          "head": "default",
+          "tail": "default"
+        }
+      },
+      {
+        "id": "8b073311-5a05-478c-a5b0-de3ddbee8ead",
+        "name": "Cobalt Coil",
+        "health": 100,
+        "body": [
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          }
+        ],
+        "head": {
+          "x": 9,
+          "y": 5
+        },
+        "length": 3,
+        "latency": "0",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#2563eb",
+          "head": "default",
+          "tail": "default"
+        }
+      },
+      {
+        "id": "ce7d8d0c-b03f-4a1c-a7c4-b5b4f3bb7885",
+        "name": "ph",
+        "health": 100,
+        "body": [
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 9
+          }
+        ],
+        "head": {
+          "x": 5,
+          "y": 9
+        },
+        "length": 3,
+        "latency": "0",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#2646d8",
+          "head": "default",
+          "tail": "default"
+        }
+      },
+      {
+        "id": "ddc90390-3368-49f8-b655-fcabac7558a2",
+        "name": "buttle_snake_chil",
+        "health": 100,
+        "body": [
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          }
+        ],
+        "head": {
+          "x": 1,
+          "y": 5
+        },
+        "length": 3,
+        "latency": "0",
+        "shout": "",
+        "squad": "",
+        "customizations": {
+          "color": "#247ba0",
+          "head": "default",
+          "tail": "default"
+        }
+      }
+    ],
+    "hazards": []
+  },
+  "you": {
+    "id": "8b073311-5a05-478c-a5b0-de3ddbee8ead",
+    "name": "Cobalt Coil",
+    "health": 100,
+    "body": [
+      {
+        "x": 9,
+        "y": 5
+      },
+      {
+        "x": 9,
+        "y": 5
+      },
+      {
+        "x": 9,
+        "y": 5
+      }
+    ],
+    "head": {
+      "x": 9,
+      "y": 5
+    },
+    "length": 3,
+    "latency": "0",
+    "shout": "",
+    "squad": "",
+    "customizations": {
+      "color": "#2563eb",
+      "head": "default",
+      "tail": "default"
+    }
+  }
+}

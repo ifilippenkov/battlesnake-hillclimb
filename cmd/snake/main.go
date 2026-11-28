@@ -17,7 +17,7 @@ import (
 	"github.com/ifilippenkov/battlesnake-hillclimb/internal/game"
 )
 
-var version = "0.1.0"
+var version = "0.2.0"
 
 type service struct {
 	cfg       bot.Config
