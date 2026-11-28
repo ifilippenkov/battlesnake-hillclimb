@@ -1,0 +1,14 @@
+{
+  "game": {"id":"smoke-test","timeout":500,"map":"standard","ruleset":{"name":"standard","version":"v1.2.3","settings":{"foodSpawnChance":15,"minimumFood":1,"hazardDamagePerTurn":14}}},
+  "turn":0,
+  "board": {
+    "width":11,"height":11,
+    "food":[{"x":5,"y":5},{"x":1,"y":2},{"x":9,"y":8}],
+    "hazards":[],
+    "snakes":[
+      {"id":"me","name":"Cobalt Coil","health":100,"head":{"x":1,"y":1},"body":[{"x":1,"y":1},{"x":1,"y":1},{"x":1,"y":1}],"length":3,"latency":"0","shout":"","squad":""},
+      {"id":"other","name":"Local Opponent","health":100,"head":{"x":9,"y":9},"body":[{"x":9,"y":9},{"x":9,"y":9},{"x":9,"y":9}],"length":3,"latency":"0","shout":"","squad":""}
+    ]
+  },
+  "you":{"id":"me","name":"Cobalt Coil","health":100,"head":{"x":1,"y":1},"body":[{"x":1,"y":1},{"x":1,"y":1},{"x":1,"y":1}],"length":3,"latency":"0","shout":"","squad":""}
+}

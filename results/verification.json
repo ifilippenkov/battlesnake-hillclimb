@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "production_version": "0.1.0",
+  "compiler": "go1.27.4 linux/amd64",
+  "target_go_minimum": "1.23",
+  "cpu": "AMD Ryzen 5 5600H",
+  "go_test": "passed",
+  "go_vet": "passed",
+  "race_detector": "passed",
+  "official_rules_oracle": {
+    "module": "github.com/BattlesnakeOfficial/rules",
+    "version": "v1.2.3",
+    "compared_simultaneous_turns": 57424,
+    "passed": true
+  },
+  "tuning": {
+    "mutations": 12,
+    "accepted_weight_mutations": 0,
+    "champion_weights": "configs/champion.json"
+  },
+  "docker_build": "not run: Docker daemon is unavailable",
+  "public_deployment": "not deployed",
+  "battlesnake_registration": "pending: requires owner session and public server URL",
+  "github_repository": "not created; sources ready for upload",
+  "player_profile": "https://arena.battlesnake.com/users/ifilippenkov",
+  "limitations": [
+    "All strength experiments use original local opponents, not the course reference snakes.",
+    "Public network latency and hosting quotas still need verification.",
+    "FFA games have not been strength-tested; HTTP API with 4 snakes was tested."
+  ]
+}

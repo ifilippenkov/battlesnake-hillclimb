@@ -1,0 +1,18 @@
+{
+  "owner": "ifilippenkov",
+  "player_profile": "https://arena.battlesnake.com/users/ifilippenkov",
+  "snake_name": "Cobalt Coil",
+  "description": "Original Go Battlesnake with simultaneous adversarial search, territory evaluation and reproducible hill-climbing experiments. Runs on one CPU thread.",
+  "language": "Go",
+  "color": "#2563eb",
+  "head": "default",
+  "tail": "default",
+  "suggested_repository_name": "battlesnake-hillclimb",
+  "suggested_render_service_name": "cobalt-coil-ifilippenkov",
+  "server_url": null,
+  "server_url_note": "Copy the ACTUAL HTTPS URL from Render after deployment; the service name is only a suggestion, not an existing deployment.",
+  "engine_region": "Europe (Netherlands), if available; verify latency from the arena",
+  "leaderboards": ["Duels 11x11", "Standard 11x11", "Royale 11x11", "Constrictor 11x11"],
+  "snake_registration_status": "pending_authenticated_registration",
+  "deployment_status": "not_deployed"
+}

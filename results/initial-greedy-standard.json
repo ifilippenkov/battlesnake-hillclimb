@@ -1,0 +1,50 @@
+{
+  "candidate_policy": "greedy",
+  "candidate_weights": {
+    "territory": 3,
+    "space": 1.2,
+    "length": 18,
+    "food": 8,
+    "health": 0.35,
+    "trap": 55,
+    "mobility": 9,
+    "center": 0.3
+  },
+  "fixed_nodes": 500,
+  "kind": "local_training_arena",
+  "limitation": "Original local policies, not course reference snakes; random food differs from the hosted arena.",
+  "max_depth": 4,
+  "max_turns": 300,
+  "mode": "standard",
+  "opponent_weights": {
+    "territory": 3,
+    "space": 1.2,
+    "length": 18,
+    "food": 8,
+    "health": 0.35,
+    "trap": 55,
+    "mobility": 9,
+    "center": 0.3
+  },
+  "opponents": "greedy,food,space,random",
+  "paired_starts": true,
+  "result": {
+    "games": 64,
+    "wins": 52,
+    "losses": 12,
+    "draws": 0,
+    "points": 52,
+    "win_rate": 0.8125,
+    "score_rate": 0.8125,
+    "mean_turns": 66.6875,
+    "move_p50_ms": 0.042,
+    "move_p95_ms": 0.079,
+    "move_max_ms": 2.762,
+    "candidate_deaths": {
+      "body": 5,
+      "head-to-head": 7
+    }
+  },
+  "seed": 1000,
+  "wall_seconds": 0.425963821
+}

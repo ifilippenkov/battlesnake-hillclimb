@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: cobalt-coil-ifilippenkov
+    runtime: go
+    plan: free
+    region: frankfurt
+    buildCommand: go build -buildvcs=false -trimpath -ldflags="-s -w" -o bin/snake ./cmd/snake
+    startCommand: ./bin/snake
+    healthCheckPath: /health
+    envVars:
+      - key: GO_VERSION
+        value: 1.25.4
+      - key: WEIGHTS_FILE
+        value: configs/champion.json
+      - key: MOVE_BUDGET_MS
+        value: "45"
+      - key: MAX_NODES
+        value: "18000"
+      - key: MAX_DEPTH
+        value: "8"
+      - key: LOG_MOVES
+        value: "1"

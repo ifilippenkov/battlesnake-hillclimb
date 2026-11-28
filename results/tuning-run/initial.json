@@ -1,0 +1,10 @@
+{
+  "territory": 3,
+  "space": 1.2,
+  "length": 18,
+  "food": 8,
+  "health": 0.35,
+  "trap": 55,
+  "mobility": 9,
+  "center": 0.3
+}

@@ -1,0 +1,5 @@
+=== RUN   TestDifferentialOfficialRules
+    oracle_test.go:94: compared 57424 simultaneous turns against BattlesnakeOfficial/rules v1.2.3
+--- PASS: TestDifferentialOfficialRules (0.31s)
+PASS
+ok  	github.com/ifilippenkov/battlesnake-hillclimb/tools/oracle	0.321s

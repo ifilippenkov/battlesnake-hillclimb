@@ -1,0 +1,30 @@
+{
+  "url": "http://localhost:8082",
+  "requests": 240,
+  "concurrency": 4,
+  "p50_ms": 31.722362499976953,
+  "p95_ms": 77.21527700005026,
+  "max_ms": 112.66933899992182,
+  "over_500ms": 0,
+  "valid_moves": 240,
+  "rulesets": [
+    "standard",
+    "royale",
+    "constrictor"
+  ],
+  "snake_counts": [
+    2,
+    4
+  ],
+  "limitation": "Repeated opening positions; run this against the public URL too. Not a full-game or strength test.",
+  "server_cpu_affinity": [
+    0
+  ],
+  "server_health": {
+    "cpu_threads": 1,
+    "fallbacks": 197,
+    "moves": 240,
+    "status": "ok",
+    "version": "0.1.0"
+  }
+}

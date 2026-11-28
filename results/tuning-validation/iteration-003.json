@@ -1,0 +1,72 @@
+{
+  "acceptance": "Higher paired training points AND 95% Wilson lower bound above .5 on decisive holdout games against the champion. Paired games are correlated; this bound is a conservative screening heuristic, not a formal independent-trial guarantee.",
+  "candidate": {
+    "territory": 3,
+    "space": 0.8351657371666149,
+    "length": 18,
+    "food": 8,
+    "health": 0.35,
+    "trap": 88.12722976399394,
+    "mobility": 9,
+    "center": 0.3
+  },
+  "control": {
+    "games": 24,
+    "wins": 20,
+    "losses": 4,
+    "draws": 0,
+    "points": 20,
+    "win_rate": 0.8333333333333334,
+    "score_rate": 0.8333333333333334,
+    "mean_turns": 97.70833333333333,
+    "move_p50_ms": 1.429,
+    "move_p95_ms": 2.226,
+    "move_max_ms": 12.918,
+    "candidate_deaths": {
+      "body": 1,
+      "head-to-head": 2,
+      "wall": 1
+    }
+  },
+  "holdout": {
+    "games": 24,
+    "wins": 12,
+    "losses": 12,
+    "draws": 0,
+    "points": 12,
+    "win_rate": 0.5,
+    "score_rate": 0.5,
+    "mean_turns": 277.4166666666667,
+    "move_p50_ms": 1.494,
+    "move_p95_ms": 2.286,
+    "move_max_ms": 9.006,
+    "candidate_deaths": {
+      "body": 6,
+      "head-to-head": 3,
+      "wall": 3
+    }
+  },
+  "holdout_seed": 1080000,
+  "iteration": 3,
+  "mode": "standard",
+  "promoted": false,
+  "training": {
+    "games": 24,
+    "wins": 21,
+    "losses": 3,
+    "draws": 0,
+    "points": 21,
+    "win_rate": 0.875,
+    "score_rate": 0.875,
+    "mean_turns": 97.66666666666667,
+    "move_p50_ms": 1.432,
+    "move_p95_ms": 2.21,
+    "move_max_ms": 6.063,
+    "candidate_deaths": {
+      "head-to-head": 2,
+      "wall": 1
+    }
+  },
+  "training_seed": 60000,
+  "wall_seconds": 28.243876394
+}

@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: github.com/ifilippenkov/battlesnake-hillclimb/internal/bot
+cpu: AMD Ryzen 5 5600H with Radeon Graphics         
+BenchmarkChooseDuels 	      50	  31154650 ns/op	 2779304 B/op	   12091 allocs/op
+PASS
+ok  	github.com/ifilippenkov/battlesnake-hillclimb/internal/bot	3.371s

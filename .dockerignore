@@ -1,0 +1,8 @@
+.git
+bin
+.tools
+.cache
+results
+*.zip
+*.tar.gz
+.env
